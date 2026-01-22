@@ -1,38 +1,19 @@
 class Heroi {
-    constructor(nome, idade, tipo) {
-        this.nome = nome;
-        this.idade = idade;
+    constructor(tipo, ataque = 'um ataque desconhecido') {
         this.tipo = tipo;
+        this.ataque = ataque;
     }
 
     atacar() {
-        let ataque;
-
-        switch (this.tipo.toLowerCase()) {
-            case "mago":
-                ataque = "magia";
-                break;
-            case "guerreiro":
-                ataque = "espada";
-                break;
-            case "monge":
-                ataque = "artes marciais";
-                break;
-            case "ninja":
-                ataque = "shuriken";
-                break;
-            default:
-                ataque = "um ataque desconhecido";
-        }
-
-        console.log(`O ${this.tipo} atacou usando ${ataque}`);
+        console.log(`O ${this.tipo} atacou usando ${this.ataque}`);
     }
 }
 
-// Exemplos
-const heroi1 = new Heroi("Arthus", 30, "mago");
-const heroi2 = new Heroi("Bjorn", 40, "guerreiro");
+// Exemplo de uso:
+const heroi1 = new Heroi('Mago', 'magia de fogo');
+heroi1.atacar();
 
-heroi1.atacar(); // O mago atacou usando magia
-heroi2.atacar(); // O guerreiro atacou usando espada
+const heroi2 = new Heroi('Guerreiro', 'espada lendária');
+heroi2.atacar();
+
 
